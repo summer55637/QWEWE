@@ -2,6 +2,13 @@ name: Extract Offline Client
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/extract-client.yml'
+      - '08_離線客戶端.rar'
+      - 'index.html'
 
 permissions:
   contents: read
