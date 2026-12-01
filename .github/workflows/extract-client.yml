@@ -1,0 +1,33 @@
+
+name: Extract Offline Client
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install RAR extractor
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unar
+
+      - name: Extract client
+        run: |
+          mkdir -p output
+          unar -f -o output "08_離線客戶端.rar"
+          test -n "$(find output -type f -print -quit)"
+
+      - name: Upload extracted files
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-client-extracted
+          path: output/
+          if-no-files-found: error
+          retention-days: 1
